@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Hace que la página se adapte al ancho de pantallas chicas (celulares) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rompecabezas</title>
+  <!-- Enlazamos la hoja de estilos (puzzle.css) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Rompecabezas</h1>
+
+  <!-- ============ BARRA DE CONTROLES ============
+       Acá el usuario define el tamaño del tablero (N columnas x M filas),
+       puede elegir su propia imagen y arrancar una partida nueva.
+       También se muestra el cronómetro. -->
+  <div class="controles">
+    <!-- N = cantidad de columnas (mínimo 2, máximo 8) -->
+    <label>Columnas (N) <input type="number" id="cols" min="2" max="8" value="4"></label>
+    <!-- M = cantidad de filas (mínimo 2, máximo 8) -->
+    <label>Filas (M) <input type="number" id="filas" min="2" max="8" value="3"></label>
+    <!-- Permite subir una imagen propia; si no se elige ninguna, se usa la de por defecto -->
+    <label>Imagen <input type="file" id="archivo" accept="image/*"></label>
+    <button id="btnNueva">Nueva partida</button>
+    <!-- El JS actualiza el contenido de #cronometro cada segundo -->
+    <span class="tiempo">⏱ <span id="cronometro">00:00</span></span>
+  </div>
+
+  <main>
+    <!-- ============ TABLERO ============
+         Es la zona donde se arma el puzzle. El JS crea adentro una grilla
+         de NxM celdas; cada celda es una "zona de destino" (drop zone). -->
+    <section>
+      <h2>Tablero</h2>
+      <div id="tablero"></div>
+    </section>
+
+    <!-- ============ BANDEJA ============
+         Región FUERA del tablero donde empiezan todas las piezas, mezcladas.
+         Las piezas mal ubicadas también vuelven acá. -->
+    <section>
+      <h2>Piezas</h2>
+      <div id="bandeja"></div>
+    </section>
+
+    <!-- ============ RANKING ============
+         Tabla con los mejores tiempos guardados en localStorage.
+         Las filas (<tr>) las genera el JS dentro del <tbody>. -->
+    <aside>
+      <h2>Ranking</h2>
+      <table id="ranking">
+        <thead><tr><th>#</th><th>Nombre</th><th>Tamaño</th><th>Tiempo</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </aside>
+  </main>
+
+  <!-- ============ DIÁLOGO DE FIN DE PARTIDA ============
+       <dialog> es un elemento nativo de HTML para ventanas modales.
+       Se abre desde JS con showModal() cuando se completa el puzzle.
+       method="dialog" hace que al enviar el formulario el diálogo se cierre solo. -->
+  <dialog id="dlgFin">
+    <form method="dialog" id="formFin">
+      <h2>¡Completaste el rompecabezas!</h2>
+      <p>Tiempo: <strong id="tiempoFinal"></strong></p>
+      <!-- "required" obliga a escribir un nombre antes de poder enviar -->
+      <label>Nombre de usuario <input type="text" id="nombre" maxlength="20" required autofocus></label>
+      <button type="submit">Guardar en el ranking</button>
+    </form>
+  </dialog>
+
+  <!-- El script va al final del body para que el HTML ya exista cuando el JS lo busque -->
+  <script src="puzzle.js"></script>
+</body>
+</html>

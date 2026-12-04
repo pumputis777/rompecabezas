@@ -1,0 +1,65 @@
+/* Hace que width/height incluyan el borde y el padding.
+   Así los tamaños que calculamos en JS coinciden con lo que se ve en pantalla. */
+* { box-sizing: border-box; }
+
+body { font-family: system-ui, sans-serif; margin: 0; padding: 1rem; background: #1e1e2a; color: #eee; }
+h1, h2 { text-align: center; margin: .5rem 0; }
+h2 { font-size: 1.1rem; }
+
+/* ---------- Barra de controles ---------- */
+/* flex-wrap permite que los controles pasen a otra línea si no entran */
+.controles { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: center; margin-bottom: 1rem; }
+.controles input[type=number] { width: 4rem; }
+button { padding: .5rem 1rem; border: 0; border-radius: 6px; background: #5b8def; color: #fff; cursor: pointer; }
+/* tabular-nums hace que todos los dígitos midan lo mismo y el cronómetro no "tiemble" */
+.tiempo { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+
+/* ---------- Distribución general: tablero | bandeja | ranking ---------- */
+main { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; align-items: flex-start; }
+
+/* ---------- Tablero ----------
+   display:grid se completa desde JS, que define cuántas columnas y filas
+   tiene (grid-template-columns / grid-template-rows) según N y M. */
+#tablero {
+  display: grid;
+  background: #2d2d3d;
+  border: 3px solid #5b8def;
+}
+
+/* Cada celda del tablero es una zona donde se puede soltar una pieza.
+   Usamos "outline" (y no "border") para dibujar la línea punteada porque
+   el outline no ocupa espacio y así la pieza encaja exacta en la celda.
+   outline-offset negativo dibuja la línea hacia adentro. */
+.celda { outline: 1px dashed #556; outline-offset: -1px; overflow: hidden; }
+/* Clase que el JS agrega mientras una pieza está pasando por encima de la celda */
+.celda.sobre { background: rgba(91, 141, 239, .35); }
+
+/* ---------- Bandeja de piezas ----------
+   Las piezas se acomodan en fila y saltan de línea (flex-wrap) al llenar el ancho. */
+#bandeja {
+  display: flex; flex-wrap: wrap; gap: 4px; align-content: flex-start;
+  width: 360px; min-height: 400px; padding: 8px;
+  background: #2d2d3d; border: 3px dashed #889;
+}
+
+/* ---------- Piezas ---------- */
+/* El tamaño y la imagen de cada pieza los pone el JS con estilos en línea */
+.pieza { cursor: grab; border: 1px solid rgba(0, 0, 0, .4); }
+/* Se aplica mientras la pieza está siendo arrastrada: queda semitransparente */
+.pieza.arrastrando { opacity: .4; }
+/* Pieza ya colocada correctamente: cursor normal (no se puede mover) y sin borde */
+.pieza.colocada { cursor: default; border: 0; }
+/* Efecto de "sacudida" + borde rojo cuando se suelta en el lugar equivocado */
+.pieza.error { animation: sacudir .3s; outline: 2px solid #e55; }
+@keyframes sacudir { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+/* ---------- Ranking ---------- */
+aside { min-width: 260px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .3rem .5rem; border-bottom: 1px solid #445; text-align: left; }
+
+/* ---------- Diálogo de fin de partida ---------- */
+dialog { border: 0; border-radius: 10px; padding: 1.5rem; }
+/* ::backdrop es el fondo oscuro que aparece detrás de un <dialog> modal */
+dialog::backdrop { background: rgba(0, 0, 0, .6); }
+dialog form { display: flex; flex-direction: column; gap: .8rem; }
